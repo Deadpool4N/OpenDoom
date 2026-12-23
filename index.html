@@ -1,0 +1,12 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Open Doom</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>body{margin:0;background:#120405;color:#fff;font:16px -apple-system,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;text-align:center}</style></head>
+<body><div id="s">Open Doom wird geladen …</div>
+<script>
+(async()=>{const s=document.getElementById('s');try{
+const n=[0,1,2,3];const bl=[];
+for(const i of n){s.textContent='Open Doom wird geladen … '+Math.round(i/4*100)+'%';
+const r=await fetch('teil'+i+'.bin');if(!r.ok)throw new Error('Teil '+i);bl.push(await r.blob());}
+const t=await new Blob(bl).text();document.open();document.write(t);document.close();
+}catch(e){s.textContent='Fehler beim Laden: '+e.message}})();
+</script></body></html>
