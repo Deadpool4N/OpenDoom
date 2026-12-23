@@ -6,7 +6,7 @@
 (async()=>{const s=document.getElementById('s');try{
 const n=[0,1,2,3];const bl=[];
 for(const i of n){s.textContent='Open Doom wird geladen … '+Math.round(i/4*100)+'%';
-const r=await fetch('teil'+i+'.bin');if(!r.ok)throw new Error('Teil '+i);bl.push(await r.blob());}
+const r=await fetch('teil'+i+'.bin',{cache:'no-cache'});if(!r.ok)throw new Error('Teil '+i);bl.push(await r.blob());}
 const t=await new Blob(bl).text();document.open();document.write(t);document.close();
 }catch(e){s.textContent='Fehler beim Laden: '+e.message}})();
 </script></body></html>
