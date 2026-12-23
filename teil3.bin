@@ -2936,6 +2936,8 @@ var css=`
 #od-acct{position:fixed;left:8px;top:6px;z-index:10000;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 #od-chip{display:none;max-width:44vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:7px 13px;border-radius:15px;border:1px solid rgba(255,255,255,.3);
  background:rgba(30,20,20,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;font-weight:700;font-size:13px;cursor:pointer;touch-action:manipulation}
+#od-row{display:flex;gap:6px;align-items:center}
+#od-qrchip{display:none;padding:7px 13px;border-radius:15px;border:1px solid rgba(255,255,255,.3);background:rgba(30,20,20,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;font:700 13px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;cursor:pointer;touch-action:manipulation}
 #od-menu{display:none;margin-top:6px;padding:6px;border-radius:16px;border:1px solid rgba(255,255,255,.3);background:rgba(28,20,24,.88);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
 #od-menu button{display:block;width:100%;padding:11px 16px;border:0;border-radius:11px;background:transparent;color:#fff;font:700 14px inherit;font-family:inherit;text-align:left;cursor:pointer}
 #od-menu button:hover{background:rgba(255,255,255,.14)}
@@ -2953,7 +2955,7 @@ ov.innerHTML='<div id="od-card"><img alt="" src="data:image/jpeg;base64,/9j/4AAQ
 document.body.appendChild(ov);
 var top=document.createElement('div');top.id='od-top';top.innerHTML='<button type="button" id="od-qrtop">QR-Code anzeigen</button>';document.body.appendChild(top);
 var acct=document.createElement('div');acct.id='od-acct';
-acct.innerHTML='<div id="od-chip"></div><div id="od-menu"><div class="nm"></div><button type="button" id="od-out">Abmelden</button></div>';document.body.appendChild(acct);
+acct.innerHTML='<div id="od-row"><div id="od-chip"></div><button type="button" id="od-qrchip">QR</button></div><div id="od-menu"><div class="nm"></div><button type="button" id="od-qrm">QR-Code anzeigen</button><button type="button" id="od-out">Abmelden</button></div>';document.body.appendChild(acct);
 var $=function(i){return document.getElementById(i)};
 var mode='in';
 $('od-note').textContent=REMOTE?'Dein Name gehoert nur dir und ist ueberall eindeutig. Das Passwort verlaesst dein Geraet nie im Klartext.'
@@ -3066,10 +3068,10 @@ function enter(u){
   session=u;jset(SK,{name:u.name,sess:u.sess||null,remote:REMOTE});
   window.__acct={name:u.name,remote:REMOTE};
   $('od-pw').value='';ov.style.display='none';top.style.display='none';
-  var c=$('od-chip');c.textContent=u.name;c.style.display='block';
+  var c=$('od-chip');c.textContent=u.name;c.style.display='block';$('od-qrchip').style.display='block';
   document.dispatchEvent(new CustomEvent('opendoom-login',{detail:{name:u.name}}));
 }
-function showLogin(){ov.style.display='flex';top.style.display='flex';$('od-chip').style.display='none';$('od-menu').style.display='none';setTimeout(function(){try{$('od-name').focus()}catch(e){}},50)}
+function showLogin(){ov.style.display='flex';top.style.display='flex';$('od-chip').style.display='none';$('od-qrchip').style.display='none';$('od-menu').style.display='none';setTimeout(function(){try{$('od-name').focus()}catch(e){}},50)}
 function logout(){
   var s=jget(SK);localStorage.removeItem(SK);
   (REMOTE?Remote.logout(s&&s.sess):Promise.resolve()).then(function(){location.reload()});
@@ -3081,6 +3083,7 @@ function logout(){
 $('od-t-in').onclick=function(){setMode('in')};$('od-t-up').onclick=function(){setMode('up')};
 $('od-go').onclick=submit;$('od-pw').addEventListener('input',meter);
 $('od-eye').onclick=function(){var p=$('od-pw'),s=p.type==='password';p.type=s?'text':'password';this.textContent=s?'Verbergen':'Zeigen'};
+$('od-qrchip').onclick=$('od-qrm').onclick=function(e){$('od-menu').style.display='none';window.__qrOpen&&window.__qrOpen(e)};
 $('od-qrtop').onclick=function(e){window.__qrOpen&&window.__qrOpen(e)};
 $('od-chip').onclick=function(){var m=$('od-menu');m.style.display=m.style.display==='block'?'none':'block';m.firstChild.textContent='Angemeldet als '+(session&&session.name||'')};
 $('od-out').onclick=logout;
